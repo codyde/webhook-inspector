@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+:root {
+  /* Vercel Dark Theme Colors */
+  --color-bg: #000000;
+  --color-bg-secondary: #0a0a0a;
+  --color-bg-elevated: #111111;
+  --color-bg-hover: #1a1a1a;
+  
+  --color-border: #333333;
+  --color-border-light: #222222;
+  
+  --color-text: #ededed;
+  --color-text-secondary: #888888;
+  --color-text-muted: #666666;
+  
+  --color-accent: #0070f3;
+  --color-accent-hover: #0060df;
+  
+  --color-success: #50e3c2;
+  --color-error: #ee5549;
+  --color-warning: #f5a623;
+  
+  /* Method colors - dark theme adjusted */
+  --color-method-get: #3b82f6;
+  --color-method-get-bg: rgba(59, 130, 246, 0.15);
+  --color-method-post: #10b981;
+  --color-method-post-bg: rgba(16, 185, 129, 0.15);
+  --color-method-put: #f59e0b;
+  --color-method-put-bg: rgba(245, 158, 11, 0.15);
+  --color-method-delete: #ef4444;
+  --color-method-delete-bg: rgba(239, 68, 68, 0.15);
+  
+  /* Status colors */
+  --color-status-2xx: #10b981;
+  --color-status-2xx-bg: rgba(16, 185, 129, 0.15);
+  --color-status-3xx: #3b82f6;
+  --color-status-3xx-bg: rgba(59, 130, 246, 0.15);
+  --color-status-4xx: #f59e0b;
+  --color-status-4xx-bg: rgba(245, 158, 11, 0.15);
+  --color-status-5xx: #ef4444;
+  --color-status-5xx-bg: rgba(239, 68, 68, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  @apply m-0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+code {
+  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  transition: all 0.15s ease;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-text-secondary);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: white;
+  transition: all 0.15s ease;
+  font-weight: 500;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  transition: all 0.15s ease;
+  font-weight: 500;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bg-hover);
+  border-color: var(--color-text-secondary);
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  transition: all 0.15s ease;
+  font-weight: 500;
+}
+
+.btn-danger:hover {
+  background-color: rgba(238, 85, 73, 0.1);
+}
+
+/* Card styles */
+.card {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.card-hover:hover {
+  border-color: var(--color-text-secondary);
+  background-color: var(--color-bg-hover);
+}
+
+/* Syntax highlighting for JSON - Dark theme */
+.json-key {
+  color: #7dd3fc;
+}
+
+.json-string {
+  color: #86efac;
+}
+
+.json-number {
+  color: #fca5a5;
+}
+
+.json-boolean {
+  color: #c4b5fd;
+}
+
+.json-null {
+  color: var(--color-text-muted);
+}
+
+.json-bracket {
+  color: var(--color-text-secondary);
+}
+
+/* Scrollbar styling - Dark theme */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Status indicators */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-success {
+  background-color: var(--color-success);
+  box-shadow: 0 0 12px var(--color-success);
+}
+
+.status-error {
+  background-color: var(--color-error);
+}
+
+.status-warning {
+  background-color: var(--color-warning);
+}
+
+.status-info {
+  background-color: var(--color-accent);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Method badges */
+.method-get {
+  background-color: var(--color-method-get-bg);
+  color: var(--color-method-get);
+}
+
+.method-post {
+  background-color: var(--color-method-post-bg);
+  color: var(--color-method-post);
+}
+
+.method-put, .method-patch {
+  background-color: var(--color-method-put-bg);
+  color: var(--color-method-put);
+}
+
+.method-delete {
+  background-color: var(--color-method-delete-bg);
+  color: var(--color-method-delete);
+}
+
+/* Status badges */
+.status-2xx {
+  background-color: var(--color-status-2xx-bg);
+  color: var(--color-status-2xx);
+}
+
+.status-3xx {
+  background-color: var(--color-status-3xx-bg);
+  color: var(--color-status-3xx);
+}
+
+.status-4xx {
+  background-color: var(--color-status-4xx-bg);
+  color: var(--color-status-4xx);
+}
+
+.status-5xx {
+  background-color: var(--color-status-5xx-bg);
+  color: var(--color-status-5xx);
+}
+
+/* Code block styling */
+.code-block {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* URL display */
+.url-badge {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: "SF Mono", "Fira Code", monospace;
+}
+
+/* Input styling */
+input, select {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  transition: border-color 0.15s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* Tab styling */
+.tab-button {
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.tab-button:hover {
+  color: var(--color-text);
+}
+
+.tab-button.active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
+}
+
+/* Animation for new items */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
+/* Glow effect for connected state */
+.glow-success {
+  box-shadow: 0 0 20px rgba(80, 227, 194, 0.3);
+}
+
+/* Empty state styling */
+.empty-state {
+  color: var(--color-text-muted);
+}
+
+.empty-state svg {
+  opacity: 0.3;
+}
